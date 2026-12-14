@@ -112,9 +112,11 @@ public class DecimalButtonInputCell: FormInputCell {
         let noSeparatorFormatter = Self.factoryNumberFormatter(usesGroupingSeparator: false)
         noSeparatorFormatter.locale = numberFormatter.locale
         let noSeparatorText = Self.textByRemovingGroupingSeparator(text, locale: numberFormatter.locale)
-        if let number = noSeparatorFormatter.number(from: noSeparatorText) ?? numberFormatter.number(from: text) {
-            // number(from:) parses through Double ("0.56" -> 0.5600000000000001). Keep 15 significant digits to drop that noise.
-            return NSDecimalNumber(string: String(format: "%.15g", number.doubleValue))
+        if let number = noSeparatorFormatter.number(from: noSeparatorText) {
+            return NSDecimalNumber(decimal: number.decimalValue)
+        }
+        if let number2 = numberFormatter.number(from: text) {
+            return NSDecimalNumber(decimal: number2.decimalValue)
         }
         return NSDecimalNumber.notANumber
     }
